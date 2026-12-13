@@ -6,7 +6,6 @@ export type Portrait = {
 export type Profile = {
   name: string
   role: string
-  focus: string
   location: string
   availability: string
   introduction: string
@@ -31,10 +30,14 @@ export type NavItem = {
 export type EngineeringExample = {
   title: string
   summary: string
-  impact?: string
-  outcome?: string
+  /** Expandable detail bullets under the contribution summary. */
+  details?: readonly string[]
+  /** Label for the expandable details. Defaults to "Technical contributions". */
+  detailsLabel?: string
   /** Rendered apart from the numbered platform examples. */
   distinct?: boolean
+  /** Eyebrow label for distinct contributions. Defaults to "Frontend migration". */
+  distinctLabel?: string
 }
 
 export type ExperienceLink = {
@@ -54,7 +57,7 @@ export type ExperienceEntry = {
   linksLabel?: string
   links?: readonly ExperienceLink[]
   contributions?: readonly EngineeringExample[]
-  technologies?: string
+  technologies?: readonly string[]
   technologyLabel?: string
   emphasis: "primary" | "standard" | "compact"
 }
@@ -77,13 +80,8 @@ export type Project = {
     alt: string
   }
   deployed?: boolean
-  /** Shown in an expandable section. Ground these in the project, not in guessed outcomes. */
+  /** Shown on project image hover / toggle. Ground these in the project, not in guessed outcomes. */
   decisions: readonly string[]
-}
-
-export type TechGroup = {
-  title: string
-  items: readonly string[]
 }
 
 export type ResumeConfig = {
@@ -104,10 +102,29 @@ export const sectionIds = {
   top: "top",
   experience: "experience",
   projects: "projects",
+  tech: "tech",
   about: "about",
-  education: "education",
   contact: "contact",
 } as const
+
+export type HeroFocusArea = {
+  label: string
+  href: string
+  description: string
+}
+
+export type TechStackItem = {
+  id: string
+  name: string
+  /** Brand accent used on hover. */
+  color: string
+}
+
+export type TechStackGroup = {
+  id: string
+  title: string
+  items: readonly TechStackItem[]
+}
 
 export const siteDescription =
   "Maria Tesfaye is a full-stack software engineer in Addis Ababa. She contributes to production multi-tenant e-government procurement systems, builds full-stack applications, and evaluates AI coding agents."
@@ -115,12 +132,10 @@ export const siteDescription =
 export const profile: Profile = {
   name: "Maria Tesfaye",
   role: "Full-Stack Software Engineer",
-  focus:
-    "Building production web applications, connected business workflows, and AI coding-agent evaluations.",
   location: "Addis Ababa, Ethiopia",
   availability: "Open to remote, hybrid, and on-site opportunities",
   introduction:
-    "I build practical software from user-facing interfaces to backend APIs and data workflows. My experience spans production e-government procurement systems, full-stack applications, and AI coding-agent evaluation.",
+    "I build and maintain production web applications across frontend interfaces, backend APIs, and data workflows—from multi-tenant e-government procurement systems to full-stack products and AI coding-agent evaluation.",
   email: "mariatesfaye67@gmail.com",
   github: "https://github.com/mariatesfaye",
   linkedin: "https://www.linkedin.com/in/maria-tesfaye/",
@@ -129,42 +144,101 @@ export const profile: Profile = {
   // portrait: { src: "/images/portrait.jpg", alt: "Portrait of Maria Tesfaye" },
 }
 
-export const heroTechnologies = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Node.js",
-  "NestJS",
-  "Python",
-  "PostgreSQL",
+export const heroFocusAreas: readonly HeroFocusArea[] = [
+  {
+    label: "Frontend Engineering",
+    href: `/#${sectionIds.tech}-frontend`,
+    description: "Interfaces, state, and complex business workflows",
+  },
+  {
+    label: "Full-Stack Engineering",
+    href: `/#${sectionIds.tech}-backend`,
+    description: "APIs, data models, and end-to-end product work",
+  },
+  {
+    label: "AI & Evaluation",
+    href: `/#${sectionIds.tech}-ai`,
+    description: "Benchmarks, agents, and reproducible verification",
+  },
+] as const
+
+export const techStack: readonly TechStackGroup[] = [
+  {
+    id: "frontend",
+    title: "Frontend Engineering",
+    items: [
+      { id: "typescript", name: "TypeScript", color: "#3178C6" },
+      { id: "javascript", name: "JavaScript", color: "#F7DF1E" },
+      { id: "react", name: "React", color: "#61DAFB" },
+      { id: "nextjs", name: "Next.js", color: "#000000" },
+      { id: "angular", name: "Angular", color: "#DD0031" },
+      { id: "tailwind", name: "Tailwind CSS", color: "#06B6D4" },
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend & Full-Stack",
+    items: [
+      { id: "nodejs", name: "Node.js", color: "#5FA04E" },
+      { id: "nestjs", name: "NestJS", color: "#E0234E" },
+      { id: "python", name: "Python", color: "#3776AB" },
+      { id: "fastapi", name: "FastAPI", color: "#009688" },
+      { id: "postgresql", name: "PostgreSQL", color: "#4169E1" },
+      { id: "prisma", name: "Prisma", color: "#2D3748" },
+      { id: "typeorm", name: "TypeORM", color: "#FE0902" },
+    ],
+  },
+  {
+    id: "ai",
+    title: "AI & Evaluation",
+    items: [
+      { id: "harbor", name: "Harbor", color: "#0E5C4B" },
+      { id: "testing", name: "Automated testing", color: "#8B5CF6" },
+      { id: "benchmarks", name: "Benchmark design", color: "#F59E0B" },
+      { id: "terminal-agents", name: "Terminal-agent evaluation", color: "#64748B" },
+    ],
+  },
+  {
+    id: "tools",
+    title: "Tools & Infrastructure",
+    items: [
+      { id: "git", name: "Git", color: "#F05032" },
+      { id: "github", name: "GitHub", color: "#181717" },
+      { id: "docker", name: "Docker", color: "#2496ED" },
+      { id: "linux", name: "Linux", color: "#FCC624" },
+      { id: "pnpm", name: "pnpm", color: "#F69220" },
+      { id: "vitest", name: "Vitest", color: "#6E9F18" },
+    ],
+  },
 ] as const
 
 export const navigation: readonly NavItem[] = [
   { label: "Experience", href: `/#${sectionIds.experience}`, id: sectionIds.experience },
   { label: "Projects", href: `/#${sectionIds.projects}`, id: sectionIds.projects },
+  { label: "Tech", href: `/#${sectionIds.tech}`, id: sectionIds.tech },
   { label: "About", href: `/#${sectionIds.about}`, id: sectionIds.about },
   { label: "Contact", href: `/#${sectionIds.contact}`, id: sectionIds.contact },
 ]
 
 export const about = [
-  "The part of engineering I keep coming back to is a workflow that has to be right: who may act, which state is allowed next, and whether the document matches the record. At Perago, that means procurement and contract processes where a wrong state transition has real consequences. My own projects are where I work through that same judgment on a smaller scale.",
+  "The part of engineering I keep coming back to is a workflow that has to be right: who may act, which state is allowed next, and whether the document matches the record. My own projects are where I practice that judgment on a smaller scale.",
   "It’s also what draws me to evaluation work: designing tasks and tests that check whether a solution is actually correct, not just one that looks correct.",
 ] as const
 
 export const contact = {
   heading: "Let's build something useful.",
-  body: "I'm interested in opportunities where I can contribute across the stack, solve meaningful engineering problems, and keep growing as a software engineer.",
+  body: "I'm interested in roles where I can contribute across the stack and keep growing as a software engineer.",
 }
 
 export const experience: readonly ExperienceEntry[] = [
   {
     id: "perago",
     role: "Software Engineer",
-    company: "Perago Information Systems",
+    company: "Perago Systems",
     location: "Addis Ababa, Ethiopia",
     dates: "March 2024 – Present",
     introduction:
-      "I contribute to the development and maintenance of multi-tenant electronic government procurement platforms for Malawi and Sierra Leone (MEGP / SEGP), connecting procurement teams, suppliers, and contract execution workflows.",
+      "I worked on MEGP and SEGP, multi-tenant electronic government procurement platforms for Malawi and Sierra Leone. My work covered frontend features, backend APIs, and interconnected procurement workflows used by suppliers and government procurement teams.",
     linksLabel: "Platform links",
     links: [
       { label: "Supplier Portal", href: "https://megp.dev.peragosystems.com/" },
@@ -174,71 +248,160 @@ export const experience: readonly ExperienceEntry[] = [
       {
         title: "Supplier portal and procurement workflows",
         summary:
-          "Implemented supplier-facing functionality across bid preparation, submission, withdrawal, clarifications, purchase orders, delivery notes, and contract signing, including associated frontend and backend changes.",
+          "Built supplier-facing features across the procurement lifecycle, from bid submission to contract signing and delivery.",
+        details: [
+          "Implemented frontend features and backend APIs for bid submission, withdrawal, clarification responses, and related document workflows.",
+          "Connected supplier actions with downstream processes, including purchase orders and delivery documentation.",
+        ],
       },
       {
         title: "Contract execution and business workflows",
         summary:
-          "Developed features involving contract preparation, payment adjustments, claims review, inspections, goods receipt, and purchase-order approvals, supporting interconnected procurement and contract execution processes.",
+          "Developed features for contract execution and related procurement processes, including claims, inspections, and goods receipt.",
+        details: [
+          "Implemented functionality for contract preparation, payment adjustments, claims review, and purchase-order approvals.",
+          "Worked across frontend interfaces and backend logic to support connected contract and procurement workflows.",
+        ],
       },
       {
         title: "Tendering and administrative review",
         summary:
-          "Implemented tender amendment attachments, evaluation and award interfaces, administrative appeals, permission handling, and feature configuration.",
+          "Developed tendering and administrative features covering amendments, evaluation, awards, and appeals.",
+        details: [
+          "Implemented workflows for tender amendments, document attachments, evaluation, and award processes.",
+          "Worked on administrative appeals, permission handling, and feature configuration.",
+        ],
       },
       {
         title: "Planning and tenant configuration",
-        summary:
-          "Worked on requisition workflows, vendor recommendations, RFQ reviews, technical team configuration, call-off amounts, and tenant-specific procurement settings.",
+        summary: "Built and maintained procurement planning features and tenant-specific functionality.",
+        details: [
+          "Worked on requisitions, vendor recommendations, and RFQ workflows.",
+          "Implemented technical team configuration, call-off amounts, and tenant-specific procurement settings.",
+        ],
       },
       {
         title: "Mentorship",
-        summary:
-          "Onboarded an intern onto the MEGP codebase, walking through the architecture, business logic and procurement workflows, assigning tasks, and reviewing their pull request.",
+        summary: "Helped onboard an intern and supported their development within the MEGP codebase.",
+        detailsLabel: "Contributions",
+        details: [
+          "Introduced the intern to the application architecture, business logic, and procurement workflows.",
+          "Helped assign development tasks and reviewed pull requests, providing implementation feedback.",
+        ],
       },
       {
-        title: "Ethiopian EGP — Angular 20 migration",
+        title: "Angular 20 migration",
         summary:
-          "Contributed substantially to migrating the Ethiopian EGP frontend to Angular 20, adopting Signals and standalone components while modernizing existing application patterns to improve maintainability and developer experience.",
-        outcome:
-          "Helped modernize the frontend's component and state-management patterns while improving maintainability and developer experience.",
+          "Migrated the Ethiopian EGP frontend to Angular 20, adopting Signals and standalone components.",
         distinct: true,
+        distinctLabel: "Frontend migration — Ethiopian EGP",
+        details: [
+          "Migrated existing frontend functionality and updated component patterns.",
+          "Adopted Signals and standalone components as part of the modernization.",
+        ],
       },
     ],
     technologyLabel: "Technologies",
-    technologies:
-      "TypeScript, React, Next.js, Angular, Mantine, NestJS, PostgreSQL, TypeORM, Redux Toolkit, RTK Query, RabbitMQ, and shared monorepo packages.",
+    technologies: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Angular",
+      "Mantine",
+      "NestJS",
+      "PostgreSQL",
+      "TypeORM",
+      "Redux Toolkit",
+      "RTK Query",
+      "RabbitMQ",
+      "Monorepo packages",
+    ],
     emphasis: "primary",
   },
   {
     id: "afterquery",
-    role: "Full-Stack Software Engineer — Testing & Evaluation",
+    role: "AI Benchmark Engineer",
     company: "AfterQuery",
     employmentType: "Contract",
     dates: "January 2026 – Present",
     introduction:
-      "Contribute to software-engineering benchmark development and AI coding-agent evaluation, designing reproducible tasks that assess implementation correctness, debugging ability, and performance across multi-step development workflows.",
-    bullets: [
-      "Pluto — Terminal-Agent Benchmarks: Design and validate Harbor/Terminal-Bench-style coding tasks with Dockerized environments, structured instructions, oracle solutions, and automated test suites.",
-      "Deterministic Verification: Run tasks locally and validate expected behavior through executable tests, pre/post-solution checks, and reproducible failure cases.",
-      "Hydra — Multi-Round Evaluations: Develop connected software feature scenarios spanning 10–40 rounds, using persistent application state, contract checkpoints, and regression checks to evaluate long-horizon agent performance.",
-      "Evaluation Quality: Test agent implementations and repairs against edge cases, regression risks, and task constraints to assess correctness and identify incomplete or incorrect solutions.",
+      "Build software-engineering benchmarks and evaluate AI coding agents through reproducible tasks, automated checks, and multi-step development scenarios.",
+    contributions: [
+      {
+        title: "Pluto — Terminal-Agent Benchmarks",
+        summary:
+          "Design and validate Harbor/Terminal-Bench-style coding tasks with Dockerized environments, instructions, and automated tests.",
+        details: [
+          "Define oracle solutions, structured task specs, and executable test suites.",
+          "Validate tasks locally before they ship to evaluation runs.",
+        ],
+      },
+      {
+        title: "Deterministic Verification",
+        summary:
+          "Verify benchmark behavior with executable tests, pre/post-solution checks, and reproducible failure cases.",
+        details: [
+          "Run tasks locally and compare output against expected results.",
+          "Capture edge cases and failure modes agents must handle correctly.",
+        ],
+      },
+      {
+        title: "Hydra — Multi-Round Evaluations",
+        summary:
+          "Develop connected software scenarios across many rounds with persistent state and regression checks.",
+        details: [
+          "Design 10–40 round flows with contract checkpoints and carried-forward application state.",
+          "Add regression checks to measure long-horizon agent performance.",
+        ],
+      },
+      {
+        title: "Evaluation Quality",
+        summary:
+          "Test agent implementations and repairs against task constraints, edge cases, and regression risks.",
+        details: [
+          "Flag incomplete or incorrect solutions against benchmark requirements.",
+          "Exercise repairs and edge cases before benchmarks are finalized.",
+        ],
+      },
     ],
     technologyLabel: "Technical focus",
-    technologies: "Docker, automated testing, and benchmark design.",
+    technologies: ["Python", "TypeScript", "Docker", "Automated testing", "Benchmark design"],
     emphasis: "standard",
   },
   {
     id: "qemer",
     role: "Software Engineering Intern",
-    company: "Qemer Software Technology PLC",
+    company: "Qemer Technologies",
     dates: "January 2024 – March 2024",
-    introduction: "Frontend work on an enterprise inventory management system.",
-    bullets: [
-      "Built reusable React components for an enterprise inventory management system, improving consistency across business workflows.",
-      "Integrated REST APIs into frontend applications and implemented data-driven interfaces for inventory and operational workflows.",
-      "Improved form validation, UI structure, and user flows to reduce input errors and improve usability.",
+    introduction: "Frontend development on an enterprise inventory management system.",
+    contributions: [
+      {
+        title: "Reusable components",
+        summary: "Built React components shared across inventory and operational screens.",
+        details: [
+          "Extracted UI patterns reused across inventory and operational views.",
+          "Matched component structure to existing app conventions and API contracts.",
+        ],
+      },
+      {
+        title: "API integration",
+        summary: "Connected REST APIs to the frontend and built data-driven inventory interfaces.",
+        details: [
+          "Wired API responses into tables, filters, and workflow screens.",
+          "Handled loading and error states for operational data.",
+        ],
+      },
+      {
+        title: "Forms and flows",
+        summary: "Improved validation, layout, and user flows on inventory screens.",
+        details: [
+          "Tightened form validation and field-level feedback.",
+          "Simplified navigation between related inventory tasks.",
+        ],
+      },
     ],
+    technologyLabel: "Technologies",
+    technologies: ["React", "JavaScript", "REST APIs"],
     emphasis: "standard",
   },
 ]
@@ -247,13 +410,13 @@ export const projects: readonly Project[] = [
   {
     slug: "mini-erp",
     name: "Mini ERP",
-    category: "Full-stack business application",
+    category: "Personal project · Full-stack business application",
     purpose:
-      "A small business system for inventory, invoicing, and sign-in, with PostgreSQL as the record of what happened.",
+      "A small business system for inventory and invoicing, with API-enforced roles and PostgreSQL as the record of stock and sales.",
     capabilities: [
-      "Authentication with admin and staff roles, enforced on the API.",
-      "Product stock derived from an in-and-out movement ledger.",
-      "Draft invoices that deduct stock in one transaction when they are issued.",
+      "Admin and staff authentication enforced on the NestJS API.",
+      "Inventory balances derived from stock movement history.",
+      "Draft-to-issued invoicing that updates stock in one transaction.",
     ],
     technologies: ["Next.js", "TypeScript", "NestJS", "Prisma", "PostgreSQL"],
     links: [
@@ -266,20 +429,20 @@ export const projects: readonly Project[] = [
     },
     deployed: true,
     decisions: [
-      "Admin and staff roles are enforced on the NestJS API. Stock is a ledger of in and out movements, and the balance is their sum rather than a quantity edited on the product.",
-      "Issuing an invoice checks that it is still a draft, checks availability, writes the outgoing movements, and marks the invoice issued inside one database transaction. Issued invoices stay unchanged.",
+      "Stock is stored as a ledger of in and out movements. The available balance is their sum, so history stays inspectable instead of editing a quantity field directly.",
+      "Issuing an invoice checks that it is still a draft, checks availability, writes outgoing movements, and marks the invoice issued inside one database transaction. Issued invoices stay unchanged.",
     ],
   },
   {
     slug: "flowboard",
     name: "FlowBoard",
-    category: "Collaboration and task management",
+    category: "Personal project · Collaboration and task management",
     purpose:
-      "A workspace for organizing projects and tasks, with live updates when someone else changes the board.",
+      "A workspace for organizing projects and tasks, with membership roles and live board updates when someone else makes a change.",
     capabilities: [
       "Workspace membership with owner, member, and viewer roles.",
-      "Boards, tasks, labels, comments, and an activity history.",
-      "Drag-and-drop task ordering, synchronized over Socket.IO.",
+      "Boards, tasks, labels, comments, and activity history.",
+      "Drag-and-drop task ordering synchronized over Socket.IO.",
     ],
     technologies: ["Next.js", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Socket.IO"],
     links: [{ label: "Source code", href: "https://github.com/mariatesfaye/flowboard" }],
@@ -288,61 +451,56 @@ export const projects: readonly Project[] = [
       alt: "FlowBoard board with Todo, In Progress, and Done columns.",
     },
     decisions: [
-      "A workspace has owner, member, and viewer roles. Boards, tasks, labels, comments, and activity are stored in PostgreSQL through Prisma, and the Next.js app reads and writes them through the NestJS API.",
-      "Socket.IO sends task and comment changes to the other people on that board. Dragging a task updates the screen immediately and rolls back if the request fails. The person who made the change does not apply their own socket echo a second time.",
+      "Boards, tasks, labels, comments, and activity live in PostgreSQL through Prisma. The Next.js app talks to a NestJS REST API for reads and writes.",
+      "Socket.IO sends task and comment events to everyone on that board. Dragging a task updates the UI immediately and rolls back if the request fails. The person who made the change ignores their own socket echo.",
     ],
   },
   {
     slug: "docflow-ai",
     name: "DocFlow AI",
-    category: "AI-assisted document processing",
+    category: "Personal project · AI-assisted document processing",
     purpose:
-      "Upload a document, extract structured fields, and correct them before approval or export.",
+      "A document workflow that extracts structured fields from PDFs, then lets a person review and correct them before approval or export.",
     capabilities: [
-      "PDF text extraction, with an OCR fallback.",
-      "A deterministic demo extractor, and an optional OpenAI path.",
-      "Editable fields, then approval, rejection, or export.",
+      "PDF text extraction with an OCR fallback.",
+      "A labeled demo extractor, plus an optional OpenAI path.",
+      "Editable fields with approval, rejection, and export.",
     ],
-    technologies: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy"],
+    technologies: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL"],
     links: [{ label: "Source code", href: "https://github.com/mariatesfaye/docflow-ai" }],
     image: {
       src: "/images/projects/docflow-ai.png",
       alt: "DocFlow AI operations dashboard with document counts and recent invoices.",
     },
     decisions: [
-      "A document is extracted into fields a person can edit. Review is where those values are corrected before approval, rejection, or export, so an extracted value is not treated as final.",
-      "The default extractor is deterministic and labeled as a demo, so the app can run without an API key. The optional OpenAI path is separate. If it fails, the failure is shown instead of being replaced with a successful-looking result.",
-      "The evaluation harness scores synthetic test fixtures that have known answers. It checks that the pipeline can be reproduced. It is not a measure of accuracy on real documents.",
-    ],
-  },
-]
-
-export const technicalStrengths: readonly TechGroup[] = [
-  {
-    title: "Frontend engineering",
-    items: [
-      "TypeScript, JavaScript, React, Next.js, Angular, Redux Toolkit, RTK Query, Tailwind CSS, Mantine",
-      "Component architecture, state management, API integration, form validation, responsive interfaces, complex business workflows.",
+      "Extraction is treated as a draft until review. People edit fields before approval, rejection, or export so an incorrect value is not treated as final.",
+      "The default extractor is deterministic and labeled as a demo. The optional OpenAI path is separate; failures are shown instead of being replaced with a successful-looking result.",
+      "An evaluation harness scores synthetic fixtures with known answers. It checks that the pipeline can be reproduced. It is not a measure of accuracy on real documents.",
     ],
   },
   {
-    title: "Backend and APIs",
-    items: [
-      "Node.js, NestJS, FastAPI, REST APIs, PostgreSQL, MySQL, MongoDB, TypeORM, Prisma",
-      "Authentication, authorization, RBAC, relational data modeling, business logic, multi-tenant systems.",
+    slug: "insight",
+    name: "Insight",
+    category: "Personal project · Business analytics dashboard",
+    purpose:
+      "A business analytics workspace for exploring revenue, orders, products, and customers through interactive dashboards—built with seeded fictional demo data, not a production backend.",
+    capabilities: [
+      "Revenue and order analytics with date-range filtering and period comparisons.",
+      "Interactive charts plus searchable, filterable orders and customer views.",
+      "Product and category performance, CSV exports, and responsive layouts.",
     ],
-  },
-  {
-    title: "Engineering and tooling",
-    items: [
-      "Python, Docker, Git, GitHub Actions, pnpm, Linux, Jest, PyTest, integration testing, CI/CD, monorepo workflows.",
-      "RabbitMQ, asynchronous workflows, automated verification.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Recharts", "Zod"],
+    links: [
+      { label: "Source code", href: "https://github.com/mariatesfaye/insight-business-analytics" },
     ],
-  },
-  {
-    title: "AI evaluation",
-    items: [
-      "Coding-agent evaluation, benchmark design, Harbor, terminal-agent testing, reproducible environments, regression testing.",
+    image: {
+      src: "/images/projects/insight.png",
+      alt: "Insight overview dashboard with KPIs, date filters, and analytics navigation.",
+    },
+    decisions: [
+      "All metrics come from seeded fictional Harbor & Co. demo data. There is no production database or network API.",
+      "A separate data-access layer simulates asynchronous reads so TanStack Query can demonstrate loading and caching. Aggregations are pure functions so KPIs, charts, and tables stay consistent.",
+      "Filters and date ranges live in URL search parameters for shareable views. Date helpers stay UTC-safe so server and client renders match. Tests cover important calculation and comparison behavior.",
     ],
   },
 ]
@@ -356,6 +514,5 @@ export const education: Education = {
 
 export const resume: ResumeConfig = {
   path: "/resume/Maria_Tesfaye_FSCV1.pdf",
-  downloadName: "Maria_Tesfaye_FSCV1.pdf",
-  // updated: "October 2026",
+  downloadName: "Maria-Tesfaye-Resume.pdf",
 }

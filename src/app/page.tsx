@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
 import { AboutSection } from "@/components/AboutSection"
 import { ContactSection } from "@/components/ContactSection"
-import { EducationSection } from "@/components/EducationSection"
 import { ExperienceSection } from "@/components/ExperienceSection"
 import { Hero } from "@/components/Hero"
 import { PersonJsonLd } from "@/components/PersonJsonLd"
 import { ProjectsSection } from "@/components/ProjectsSection"
+import { TechStackSection } from "@/components/TechStackSection"
 import { routeMetadata } from "@/lib/site"
 
 export const metadata: Metadata = routeMetadata("/")
@@ -17,8 +17,8 @@ export default function Home() {
       <Hero />
       <ExperienceSection />
       <ProjectsSection />
+      <TechStackSection />
       <AboutSection />
-      <EducationSection />
       <ContactSection />
     </main>
   )

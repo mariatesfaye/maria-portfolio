@@ -79,22 +79,22 @@ export function CommandPalette({
         id: "projects",
         label: "Go to Projects",
         group: "Navigate",
-        keywords: ["selected", "work", "erp", "flowboard", "docflow"],
+        keywords: ["selected", "work", "erp", "flowboard", "docflow", "insight"],
         perform: () => goTo(sectionIds.projects),
       },
       {
-        id: "about",
-        label: "Go to About and Technical Strengths",
+        id: "tech",
+        label: "Go to Tech Stack",
         group: "Navigate",
-        keywords: ["about", "skills", "strengths"],
-        perform: () => goTo(sectionIds.about),
+        keywords: ["tech", "stack", "tools", "skills", "typescript", "react"],
+        perform: () => goTo(sectionIds.tech),
       },
       {
-        id: "education",
-        label: "Go to Education",
+        id: "about",
+        label: "Go to About",
         group: "Navigate",
-        keywords: ["university", "aait", "degree", "school"],
-        perform: () => goTo(sectionIds.education),
+        keywords: ["about", "perspective", "philosophy"],
+        perform: () => goTo(sectionIds.about),
       },
       {
         id: "contact",
@@ -102,6 +102,13 @@ export function CommandPalette({
         group: "Navigate",
         keywords: ["contact", "hello"],
         perform: () => goTo(sectionIds.contact),
+      },
+      {
+        id: "education",
+        label: "View Education",
+        group: "Navigate",
+        keywords: ["university", "aait", "degree", "school", "education"],
+        perform: () => goTo(sectionIds.about),
       },
     ]
 
@@ -321,7 +328,7 @@ export function CommandPalette({
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
-          className="min-h-12 border-b border-control bg-transparent px-3 text-base outline-none placeholder:text-muted"
+          className="min-h-12 border-b border-control bg-transparent px-3 text-base placeholder:text-muted"
         />
         <p aria-live="polite" aria-atomic="true" className="px-3 py-2 font-mono text-[11px] text-muted">
           {filtered.length === 0 ? "No results" : `${filtered.length} ${filtered.length === 1 ? "result" : "results"}`}

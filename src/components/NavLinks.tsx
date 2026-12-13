@@ -66,8 +66,8 @@ export function NavLinks({
               aria-current={current ? "true" : undefined}
               onClick={onNavigate}
               className={cn(
-                "inline-flex min-h-11 items-center px-2.5 text-sm",
-                current ? "font-medium underline decoration-1 underline-offset-4" : "text-muted hover:text-text",
+                "nav-link inline-flex min-h-11 items-center px-2.5 text-sm",
+                current ? "nav-link-active font-medium text-text" : "text-muted hover:text-text",
               )}
             >
               {item.label}
