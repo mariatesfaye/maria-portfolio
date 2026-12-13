@@ -190,7 +190,7 @@ function ExperienceStory({
               <span aria-hidden="true"> / </span>
               {String(chapters.length).padStart(2, "0")}
             </p>
-            <h4 className="mt-3 text-2xl font-medium tracking-tight text-balance sm:text-4xl sm:leading-[1.1]">
+            <h4 className="mt-3 text-lg font-medium tracking-tight text-balance sm:text-xl sm:leading-snug">
               {active.title}
             </h4>
             {active.summary && active.summary !== active.title ? (
@@ -222,7 +222,7 @@ function ExperienceStory({
             <p className="font-mono text-[0.6875rem] tracking-[0.16em] text-accent uppercase">
               {item.distinctLabel ?? "Highlight"}
             </p>
-            <h4 className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">{item.title}</h4>
+            <h4 className="mt-3 text-lg font-medium tracking-tight sm:text-xl">{item.title}</h4>
           </div>
           <div className="md:col-span-8">
             <p className="text-[1.05rem] leading-8 text-pretty text-muted sm:text-lg sm:leading-9">{item.summary}</p>
