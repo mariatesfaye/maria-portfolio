@@ -6,6 +6,7 @@ import { useId, useState } from "react"
 import { GitHubIcon } from "@/components/BrandIcons"
 import { ExternalLink } from "@/components/ExternalLink"
 import { Reveal } from "@/components/Reveal"
+import { TechTags } from "@/components/TechTags"
 import type { Project } from "@/data/portfolio"
 import { cn } from "@/lib/cn"
 
@@ -20,11 +21,17 @@ export function ProjectCard({
   imageAvailable,
   delayMs = 0,
   index,
+  featured = false,
+  imageRight = false,
+  copyFirst = false,
 }: {
   project: Project
   imageAvailable: boolean
   delayMs?: number
   index?: number
+  featured?: boolean
+  imageRight?: boolean
+  copyFirst?: boolean
 }) {
   const panelId = useId()
   const [open, setOpen] = useState(false)
@@ -32,26 +39,30 @@ export function ProjectCard({
 
   return (
     <Reveal delayMs={delayMs}>
-      <article className="project-card group flex h-full flex-col">
-        {typeof index === "number" ? (
-          <p className="mb-3 font-mono text-[0.6875rem] tracking-[0.16em] text-muted">
-            {String(index).padStart(2, "0")}
-          </p>
-        ) : null}
+      <article
+        className={cn(
+          "project-card group",
+          featured
+            ? "grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+            : cn("flex h-full flex-col", copyFirst && "flex-col-reverse"),
+        )}
+      >
         <figure
           className={cn(
             "project-shot relative overflow-hidden bg-bg-elevated",
+            featured && "lg:col-span-7",
+            featured && imageRight && "lg:order-2",
             open && "is-open",
           )}
         >
-          <div className="relative aspect-[16/10]">
+          <div className={cn("relative", featured ? "aspect-[16/10] lg:aspect-[16/11]" : "aspect-[16/10]")}>
             {imageAvailable ? (
               <Image
                 src={project.image.src}
                 alt={project.image.alt}
                 fill
-                sizes="(min-width: 768px) 45vw, 100vw"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                sizes={featured ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
+                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center">
@@ -68,10 +79,10 @@ export function ProjectCard({
                   Engineering decisions
                 </p>
                 <ul className="mt-3 space-y-2.5">
-                  {project.decisions.map((decision, index) => (
+                  {project.decisions.map((decision, decisionIndex) => (
                     <li key={decision} className="flex gap-3 text-sm leading-6 text-white/92">
                       <span className="font-mono text-[0.65rem] tracking-wide text-white/45">
-                        0{index + 1}
+                        {String(decisionIndex + 1).padStart(2, "0")}
                       </span>
                       <span>{decision}</span>
                     </li>
@@ -82,26 +93,38 @@ export function ProjectCard({
           </div>
         </figure>
 
-        <div className="mt-5 flex flex-1 flex-col">
-          <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted uppercase">
+        <div
+          className={cn(
+            featured ? "lg:col-span-5 lg:pb-2" : cn("flex flex-1 flex-col", copyFirst ? "mb-5" : "mt-5"),
+          )}
+        >
+          {typeof index === "number" ? (
+            <p className="font-mono text-[0.6875rem] tracking-[0.16em] text-muted">
+              {String(index).padStart(2, "0")}
+              {project.deployed ? (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  Deployed
+                </>
+              ) : null}
+            </p>
+          ) : null}
+          <p className="mt-2 font-mono text-[0.6875rem] tracking-[0.14em] text-muted uppercase">
             {project.category}
-            {project.deployed ? (
-              <>
-                <span aria-hidden="true"> · </span>
-                Deployed
-              </>
-            ) : null}
           </p>
-          <h3 className="mt-2 text-2xl font-medium tracking-tight transition-colors duration-300 group-hover:text-accent">
+          <h3
+            className={cn(
+              "mt-2 font-medium tracking-tight transition-colors duration-300 group-hover:text-accent",
+              featured ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl",
+            )}
+          >
             {project.name}
           </h3>
           <p className="mt-3 text-sm leading-6 text-pretty text-muted sm:text-[0.98rem] sm:leading-7">
             {project.purpose}
           </p>
 
-          <p className="mt-4 font-mono text-[0.6875rem] leading-5 tracking-wide text-muted">
-            {project.technologies.slice(0, 5).join(" · ")}
-          </p>
+          <TechTags items={project.technologies.slice(0, 5)} className="mt-4" />
 
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">

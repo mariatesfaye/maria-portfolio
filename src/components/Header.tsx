@@ -12,7 +12,7 @@ export function Header() {
 
   return (
     <HeaderChrome>
-      <div className="relative mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-5 sm:px-8">
+      <div className="relative mx-auto flex h-14 w-full max-w-7xl items-center gap-2 px-5 sm:px-8">
         <Link
           href="/#top"
           aria-label="Maria Tesfaye, home"

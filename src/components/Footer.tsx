@@ -11,7 +11,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border/60">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-10 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-sm font-medium">{profile.name}</p>
           <p className="text-sm text-muted">{profile.role}</p>

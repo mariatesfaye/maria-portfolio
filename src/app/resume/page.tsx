@@ -21,7 +21,7 @@ export default function ResumePage() {
 
   return (
     <main id="content" tabIndex={-1} className="focus-target flex-1">
-      <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+      <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
         <p className="mb-8">
           <Link href="/" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
             Back to portfolio

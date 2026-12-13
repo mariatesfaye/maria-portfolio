@@ -135,7 +135,7 @@ export const profile: Profile = {
   location: "Addis Ababa, Ethiopia",
   availability: "Open to remote, hybrid, and on-site opportunities",
   introduction:
-    "I build and maintain production web applications across frontend interfaces, backend APIs, and data workflows—from multi-tenant e-government procurement systems to full-stack products and AI coding-agent evaluation.",
+    "I build and maintain production web applications across frontend interfaces, backend APIs, and data workflows, from multi-tenant e-government procurement systems to full-stack products and AI coding-agent evaluation.",
   email: "mariatesfaye67@gmail.com",
   github: "https://github.com/mariatesfaye",
   linkedin: "https://www.linkedin.com/in/maria-tesfaye/",

@@ -11,8 +11,12 @@ export function ContactSection() {
   const resumeAvailable = isResumeAvailable()
 
   return (
-    <section id={sectionIds.contact} aria-labelledby="contact-heading" className="scroll-mt-24">
-      <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <section
+      id={sectionIds.contact}
+      aria-labelledby="contact-heading"
+      className="section-band scroll-mt-24"
+    >
+      <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <Reveal>
           <SectionHeading
             index="05"

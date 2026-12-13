@@ -31,6 +31,38 @@ const conceptual = {
   "terminal-agents": Terminal,
 } as const
 
+const labelAliases: Record<string, string> = {
+  typescript: "typescript",
+  javascript: "javascript",
+  react: "react",
+  "next.js": "nextjs",
+  nextjs: "nextjs",
+  angular: "angular",
+  "tailwind css": "tailwind",
+  tailwind: "tailwind",
+  "node.js": "nodejs",
+  nestjs: "nestjs",
+  python: "python",
+  fastapi: "fastapi",
+  postgresql: "postgresql",
+  prisma: "prisma",
+  typeorm: "typeorm",
+  git: "git",
+  github: "github",
+  docker: "docker",
+  linux: "linux",
+  pnpm: "pnpm",
+  vitest: "vitest",
+  harbor: "harbor",
+  "automated testing": "testing",
+  "benchmark design": "benchmarks",
+  "terminal-agent evaluation": "terminal-agents",
+}
+
+export function iconIdForLabel(label: string) {
+  return labelAliases[label.trim().toLowerCase()]
+}
+
 export function TechIcon({ id, className }: { id: string; className?: string }) {
   const file = brandFiles[id]
   if (file) {

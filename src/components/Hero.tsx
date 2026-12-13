@@ -12,20 +12,20 @@ export function Hero() {
 
   return (
     <section aria-labelledby={sectionIds.top} className="hero-section scroll-mt-24">
-      <div className="mx-auto w-full max-w-6xl px-5 pt-16 pb-16 sm:px-8 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28">
-        <div className={portrait ? "grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_auto]" : undefined}>
-          <div className="hero-entrance max-w-3xl">
+      <div className="mx-auto w-full max-w-7xl px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-32">
+        <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="hero-entrance lg:col-span-8">
             <p className="hero-kicker font-mono text-[0.6875rem] tracking-[0.2em] text-accent uppercase">
               Full-stack software engineer
             </p>
             <h1
               id={sectionIds.top}
               tabIndex={-1}
-              className="hero-name focus-target mt-4 scroll-mt-24 text-5xl font-medium tracking-tight text-balance sm:text-6xl lg:text-7xl"
+              className="hero-name focus-target mt-5 scroll-mt-24 text-5xl font-medium tracking-tight text-balance sm:text-6xl lg:text-[5.25rem] lg:leading-[0.95]"
             >
               {profile.name}
             </h1>
-            <p className="mt-6 max-w-[48ch] text-[1.1rem] leading-8 text-pretty text-muted sm:text-xl sm:leading-9">
+            <p className="mt-7 max-w-[54ch] text-[1.08rem] leading-8 text-pretty text-muted sm:text-xl sm:leading-9">
               {profile.introduction}
             </p>
 
@@ -54,38 +54,39 @@ export function Hero() {
             </div>
 
             <SocialLinks className="mt-8" />
-
-            <div className="mt-12">
-              <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted uppercase">
-                Focus areas
-              </p>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-5">
-                {heroFocusAreas.map((area, index) => (
-                  <li key={area.label} style={{ animationDelay: `${420 + index * 80}ms` }}>
-                    <Link href={area.href} className="focus-area-card group block h-full pb-3">
-                      <span className="font-mono text-[0.65rem] tracking-[0.12em] text-muted transition-colors group-hover:text-accent">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="mt-2 block text-sm font-medium tracking-tight transition-colors group-hover:text-accent">
-                        {area.label}
-                      </span>
-                      <span className="mt-1.5 block text-xs leading-5 text-muted">{area.description}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
-          {portrait ? (
-            <Image
-              src={portrait.src}
-              alt={portrait.alt}
-              width={160}
-              height={160}
-              className="size-36 object-cover sm:size-40"
-            />
-          ) : null}
+          <div className="hero-side lg:col-span-4">
+            {portrait ? (
+              <Image
+                src={portrait.src}
+                alt={portrait.alt}
+                width={160}
+                height={160}
+                className="mb-8 size-28 object-cover sm:size-32"
+              />
+            ) : null}
+            <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted uppercase">
+              Focus areas
+            </p>
+            <ul className="mt-5 space-y-1">
+              {heroFocusAreas.map((area, index) => (
+                <li key={area.label}>
+                  <Link href={area.href} className="focus-area-card group block py-3">
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="text-sm font-medium tracking-tight transition-colors group-hover:text-accent">
+                        {area.label}
+                      </span>
+                      <span className="font-mono text-[0.65rem] tracking-[0.12em] text-muted">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </span>
+                    <span className="mt-1.5 block text-xs leading-5 text-muted">{area.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
