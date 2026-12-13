@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { AboutSection } from "@/components/AboutSection"
+import { BackToTop } from "@/components/BackToTop"
 import { ContactSection } from "@/components/ContactSection"
 import { ExperienceSection } from "@/components/ExperienceSection"
 import { Hero } from "@/components/Hero"
@@ -20,6 +21,7 @@ export default function Home() {
       <TechStackSection />
       <AboutSection />
       <ContactSection />
+      <BackToTop />
     </main>
   )
 }

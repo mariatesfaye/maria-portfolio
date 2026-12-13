@@ -83,7 +83,7 @@ function ExperienceStory({ entry }: { entry: ExperienceEntryData }) {
             {meta.join(" · ")}
           </p>
         ) : null}
-        <h3 className="experience-company mt-3 text-[2.35rem] font-medium tracking-tight text-balance leading-[1.05] sm:text-5xl lg:text-[3.25rem]">
+        <h3 className="experience-company mt-3 text-[1.85rem] font-medium tracking-tight text-balance leading-[1.08] sm:text-4xl lg:text-[2.35rem]">
           {companyLabel(entry.company)}
         </h3>
         <p className="mt-2 text-base text-muted sm:text-lg">{entry.role}</p>
@@ -159,7 +159,7 @@ function ExperienceStory({ entry }: { entry: ExperienceEntryData }) {
               </p>
             ) : null}
             {active.details?.length ? (
-              <ul className="mt-6 space-y-3">
+              <ul className="experience-points mt-5 space-y-2.5">
                 {active.details.map((detail) => (
                   <li key={detail} className="text-sm leading-6 text-muted sm:text-[0.98rem]">
                     {detail}
@@ -179,7 +179,7 @@ function ExperienceStory({ entry }: { entry: ExperienceEntryData }) {
           <h4 className="mt-3 text-lg font-medium tracking-tight sm:text-xl">{item.title}</h4>
           <p className="mt-3 text-[0.98rem] leading-7 text-muted">{item.summary}</p>
           {item.details?.length ? (
-            <ul className="mt-5 space-y-2.5">
+            <ul className="experience-points mt-5 space-y-2.5">
               {item.details.map((detail) => (
                 <li key={detail} className="text-sm leading-6 text-muted">
                   {detail}

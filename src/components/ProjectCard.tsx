@@ -40,7 +40,7 @@ export function ProjectCard({
         ) : null}
         <figure
           className={cn(
-            "project-shot relative overflow-hidden bg-bg-elevated ring-1 ring-border/25",
+            "project-shot relative overflow-hidden bg-bg-elevated",
             open && "is-open",
           )}
         >

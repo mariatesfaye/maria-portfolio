@@ -2,6 +2,7 @@ import { Reveal } from "@/components/Reveal"
 import { SectionHeading } from "@/components/SectionHeading"
 import { TechIcon } from "@/components/TechIcons"
 import { sectionIds, techStack } from "@/data/portfolio"
+import { cn } from "@/lib/cn"
 
 export function TechStackSection() {
   return (
@@ -37,9 +38,13 @@ export function TechStackSection() {
                   {group.items.map((item, itemIndex) => (
                     <li key={item.id}>
                       <div
-                        className="tech-icon-card group"
+                        className={cn(
+                          "tech-icon-card group",
+                          groupIndex < 2 && itemIndex < 3 && "tech-icon-lead",
+                        )}
                         style={{ transitionDelay: `${itemIndex * 35}ms` }}
                         title={item.name}
+                        aria-label={item.name}
                       >
                         <span
                           className="tech-icon-glyph"

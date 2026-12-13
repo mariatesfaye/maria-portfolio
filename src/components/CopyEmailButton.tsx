@@ -40,7 +40,8 @@ export function CopyEmailButton({ className }: { className?: string }) {
         type="button"
         onClick={onCopy}
         className={cn(
-          "inline-flex min-h-11 items-center justify-center px-1 text-sm text-muted underline decoration-1 underline-offset-4 hover:text-text",
+          "inline-flex min-h-11 items-center justify-center px-1 text-sm underline decoration-1 underline-offset-4",
+          copied ? "text-accent" : "text-muted hover:text-text",
           className,
         )}
       >

@@ -25,7 +25,7 @@ export function SocialLinks({
             href={href}
             aria-label={label}
             showArrow={false}
-            className="inline-flex size-11 items-center justify-center text-muted hover:text-text"
+            className="icon-control inline-flex size-11 items-center justify-center text-muted hover:text-text"
           >
             <Icon className="size-[1.125rem]" />
           </ExternalLink>
@@ -36,7 +36,7 @@ export function SocialLinks({
           <a
             href={`mailto:${profile.email}`}
             aria-label="Email"
-            className="inline-flex size-11 items-center justify-center text-muted hover:text-text"
+            className="icon-control inline-flex size-11 items-center justify-center text-muted hover:text-text"
           >
             <Mail aria-hidden="true" className="size-[1.125rem]" />
           </a>

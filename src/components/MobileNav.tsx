@@ -89,7 +89,7 @@ export function MobileNav({ resumeAvailable }: { resumeAvailable: boolean }) {
       <button
         ref={buttonRef}
         type="button"
-        className="inline-flex size-11 items-center justify-center hover:bg-bg-elevated md:hidden"
+        className="icon-control inline-flex size-11 items-center justify-center hover:bg-bg-elevated md:hidden"
         aria-expanded={open}
         aria-controls="mobile-navigation"
         aria-label={open ? "Close menu" : "Open menu"}
@@ -101,7 +101,7 @@ export function MobileNav({ resumeAvailable }: { resumeAvailable: boolean }) {
         <div
           ref={panelRef}
           id="mobile-navigation"
-          className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-control bg-bg md:hidden"
+          className="mobile-nav-panel absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-control bg-bg/95 backdrop-blur-md md:hidden"
         >
           <nav aria-label="Mobile" className="px-3 py-2">
             <NavLinks orientation="column" onNavigate={() => setOpen(false)} />

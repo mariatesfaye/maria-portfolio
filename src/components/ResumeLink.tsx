@@ -13,8 +13,8 @@ export function ResumeLink({ className }: { className?: string }) {
       href="/resume"
       aria-current={current ? "page" : undefined}
       className={cn(
-        "inline-flex min-h-11 items-center border px-3 text-sm",
-        current ? "border-text font-medium" : "border-control hover:border-text",
+        "resume-link inline-flex min-h-11 items-center border px-3 text-sm",
+        current ? "border-text font-medium" : "border-control hover:border-text hover:bg-bg-elevated",
         className,
       )}
     >

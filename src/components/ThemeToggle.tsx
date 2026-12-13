@@ -34,7 +34,7 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
       onClick={() => toggleTheme()}
-      className="inline-flex size-11 items-center justify-center hover:bg-bg-elevated"
+      className="icon-control inline-flex size-11 items-center justify-center hover:bg-bg-elevated"
     >
       <Sun aria-hidden="true" className="theme-icon-sun size-4" />
       <Moon aria-hidden="true" className="theme-icon-moon size-4" />

@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { CommandPaletteTrigger } from "@/components/CommandPaletteTrigger"
+import { HeaderChrome } from "@/components/HeaderChrome"
 import { MobileNav } from "@/components/MobileNav"
 import { NavLinks } from "@/components/NavLinks"
 import { ResumeLink } from "@/components/ResumeLink"
@@ -10,7 +11,7 @@ export function Header() {
   const resumeAvailable = isResumeAvailable()
 
   return (
-    <header className="sticky top-0 z-40 border-b border-control bg-bg">
+    <HeaderChrome>
       <div className="relative mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-5 sm:px-8">
         <Link
           href="/#top"
@@ -19,7 +20,7 @@ export function Header() {
         >
           <span
             aria-hidden="true"
-            className="inline-flex size-8 items-center justify-center border border-control font-mono text-[11px] tracking-wide"
+            className="mark inline-flex size-8 items-center justify-center border border-control font-mono text-[11px] tracking-wide"
           >
             MT
           </span>
@@ -37,6 +38,6 @@ export function Header() {
           <MobileNav resumeAvailable={resumeAvailable} />
         </div>
       </div>
-    </header>
+    </HeaderChrome>
   )
 }
